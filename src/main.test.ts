@@ -135,7 +135,7 @@ describe("help", () => {
     expect(agent.slice(0, 2)).toEqual(["Mopan CLI 0.1.0 · Make every passion playable", "Start with: mopan login"]);
     const text = agent.join("\n");
     expect(text).not.toMatch(/\x1b|[\u2800-\u28ff]/);
-    for (const command of ["login", "create", "edit", "reply", "wait", "games", "logout"]) expect(text).toContain(`  ${command}`);
+    for (const command of ["login", "create", "edit", "playtest", "reply", "wait", "games", "logout"]) expect(text).toContain(`  ${command}`);
     expect(text).toContain("--attach <file>...");
   });
 
@@ -168,7 +168,7 @@ describe("help", () => {
   });
 
   test("a mistyped command names the one it most likely meant", () => {
-    const commands = ["login", "logout", "games", "create", "edit", "reply", "wait"];
+    const commands = ["login", "logout", "games", "create", "edit", "playtest", "reply", "wait"];
     expect(closest("crate", commands)).toBe("create");
     expect(closest("wiat", commands)).toBe("wait");
     expect(closest("Login", commands)).toBe("login");

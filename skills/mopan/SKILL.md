@@ -1,6 +1,6 @@
 ---
 name: mopan
-description: Make and change browser games with Mopan (mopan.ai) through the mopan command. Use when the person asks you to make a game, to change one of their Mopan games, or mentions Mopan.
+description: Make, change and playtest browser games with Mopan (mopan.ai) through the mopan command. Use when the person asks you to make a game, to change, try out or improve one of their Mopan games, or mentions Mopan.
 ---
 
 # Making games with Mopan
@@ -11,8 +11,8 @@ person's brief, pass its questions to them, and bring back the link. Don't write
 ## Setup
 
 - `mopan --version` shows whether it's installed. If not: `npm install -g mopan` (Node.js 20 or later).
-- `mopan login` prints a link and a code. Give both to the person and wait until they say they
-  approved it, then run `mopan login` again. Run it before anything else.
+- Before making or changing a game, run `mopan login`. If it prints a link and a code, give both to
+  the person and wait until they say they approved it, then run `mopan login` again.
 - If it can't reach Mopan, your sandbox may need to allow network access for `mopan`.
 
 ## Making a game
@@ -30,6 +30,22 @@ person's brief, pass its questions to them, and bring back the link. Don't write
 
 To change a game, `mopan edit <game> "<change>"`. Put several changes in one message.
 `mopan games` lists their games, each with its link, which works wherever a game's ID does.
+
+## Playtesting
+
+`mopan playtest <game>` opens a game for you to play and saves a picture of it. The game waits while
+you look and think, and runs only during the moves you send. It needs no sign-in and uses no Credits.
+
+1. Look at the picture, then send moves: `mopan playtest <game> "hold Right 600; tap Space"`. Keep
+   them short, and look at each new picture before you send more.
+2. Play it as someone new to it: find out from the screen what to do and how, play its main part
+   through, lose once on purpose, and start again.
+3. Tell the person what gets in a player's way, worst first: what you did, what happened, what you'd
+   change, and the picture that shows it. Report only what you saw. You can't hear the game, and it
+   waited for you: leave its sound, and how quick a player has to be, to them.
+4. Changes use their Credits: ask which ones to make. Send those in one `mopan edit`, with the
+   pictures attached, and play the same parts again once it's done. If they want you to keep
+   improving it, agree on how many rounds first.
 
 ## The brief
 

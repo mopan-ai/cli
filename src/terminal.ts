@@ -40,23 +40,23 @@ export const LOGO = [
 ];
 
 const COMMANDS: [string, string][] = [
-  ["login", "Sign in with your Mopan account"],
-  ['create "<idea>"', "Make a new game, and follow it until it's ready"],
-  ['edit <game> "<change>"', "Change one of your games, by its link or ID"],
+  ["login", "Sign in"],
+  ['create "<idea>"', "Make a new game"],
+  ['edit <game> "<change>"', "Change a game"],
+  ["playtest <game>", "Play a game to find what to improve"],
   ['reply <game> "<answer>"', "Answer the Mopan Agent's question"],
-  ["wait <game>", "Keep waiting for a game"],
-  ["games", "List your games, with a link to each"],
-  ["logout", "Sign out on this computer"],
+  ["wait <game>", "Wait until a game is ready"],
+  ["games", "List your games"],
+  ["logout", "Sign out"],
 ];
 
 const EXAMPLES = [
-  'mopan create "A cozy farm game where a dog follows you around"',
   'mopan create "A platformer starring my cat" --attach cat.png',
   'mopan edit <game> "Make the jumps floatier"',
 ];
 
 const FLAGS: [string, string][] = [
-  ["--attach <file>...", "Send files: pictures, audio, 3D models, documents"],
+  ["--attach <file>...", "Attach pictures, audio, 3D models or documents"],
   ["-h, --help", "Show this help"],
   ["-v, --version", "Show the version"],
 ];

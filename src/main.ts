@@ -5,6 +5,8 @@ import { basename } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 import { HttpError, Stop, VERSION, agentName, call, type Client } from "./api.ts";
 import { readConfig, writeConfig, type Config, type Pending, type Session } from "./config.ts";
+import { player } from "./player.ts";
+import { closePlaytest, playtest } from "./playtest.ts";
 import { LOGO, answerOf, ask, closest, colorOn, gamesTable, help, interactive, openBrowser, progress, styles, watched, welcome }
   from "./terminal.ts";
 
@@ -41,6 +43,7 @@ export async function main(argv: string[]): Promise<number> {
     console.log(VERSION);
     return 0;
   }
+  if (command === "__player") return player(args);
   const commands: Record<string, () => Promise<number>> = {
     login,
     logout,
@@ -49,6 +52,8 @@ export async function main(argv: string[]): Promise<number> {
     edit: () => send("edit", args, attach),
     reply: () => send("reply", args, attach),
     wait: () => wait(args),
+    // Anyone with its link plays a game, so this needs no signing in.
+    playtest: () => playtest(gameId(args[0]), args.slice(1).join(" "), { api: api(), site: current()?.site ?? api() }),
   };
   if (!commands[command]) {
     const meant = closest(command, Object.keys(commands));
@@ -547,6 +552,7 @@ async function finished(client: Client, session: Session, game: string, turn: Tu
   ]);
   const spent = [used !== null && `used ${count(used)}`, credits !== null && `${count(credits)} left`].filter(Boolean).join(" · ");
   if (turn.status === "completed") {
+    await closePlaytest(game);
     console.log("Done.");
     if (words) console.log(`${words}\n`);
     if (turn.playable) console.log(`Play: ${session.site}/play/${game}`);
