@@ -1,0 +1,30 @@
+{
+  "name": "mopan",
+  "version": "0.1.0",
+  "description": "Make games on Mopan from the command line, yourself or from an agent such as Claude Code or Codex.",
+  "license": "MIT",
+  "homepage": "https://mopan.ai",
+  "repository": "github:mopan-ai/cli",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "mopan": "dist/mopan.js"
+  },
+  "files": [
+    "dist",
+    "skills"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "bun build src/cli.ts --target=node --outfile=dist/mopan.js",
+    "check": "tsc -p .",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@types/bun": "1.3.11",
+    "@types/node": "^24.12.4",
+    "typescript": "~6.0.3"
+  }
+}
