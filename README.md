@@ -1,4 +1,7 @@
+# Mopan CLI
+
 <p align="center">
+  <br>
   <a href="https://mopan.ai">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mopan-ai/cli/main/.github/mopan-white.svg">
@@ -6,8 +9,6 @@
     </picture>
   </a>
 </p>
-
-# Mopan CLI
 
 Turn any idea into a playable browser game, from your terminal or from an agent such as Claude Code
 or Codex. The [Mopan](https://mopan.ai) Agent makes the whole game, with its code, art and sound,
