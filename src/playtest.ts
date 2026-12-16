@@ -159,7 +159,9 @@ async function ask(game: string, request: Request): Promise<Reply | null> {
 
 /** Keeps each picture beside the agent's work, where it can look at it, attach it and show it. */
 function save(game: string, picture: Buffer): string {
-  for (const parent of [process.cwd(), tmpdir()]) {
+  // Also from inside their folder, where an agent may have gone to attach some.
+  const here = process.cwd().replace(/[\\/]mopan-playtest([\\/].*)?$/, "");
+  for (const parent of [here, tmpdir()]) {
     const folder = join(parent, "mopan-playtest", game.slice(0, 8));
     try {
       mkdirSync(folder, { recursive: true });

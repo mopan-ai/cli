@@ -124,12 +124,12 @@ describe.skipIf(!findChrome())("a game in Chrome", () => {
 
   const env = () => ({ ...process.env, MOPAN_API_URL: `http://127.0.0.1:${server.port}`, XDG_CONFIG_HOME: join(folder, "config") });
 
-  async function run(...args: string[]): Promise<{ code: number; out: string }> {
-    const child = Bun.spawn(["node", join(folder, "cli.js"), ...args], { cwd: folder, env: env(), stdout: "pipe", stderr: "pipe" });
+  async function run(args: string[], cwd = folder): Promise<{ code: number; out: string }> {
+    const child = Bun.spawn(["node", join(folder, "cli.js"), ...args], { cwd, env: env(), stdout: "pipe", stderr: "pipe" });
     const [out, errors] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text()]);
     return { code: await child.exited, out: out + errors };
   }
-  const mopan = (...args: string[]) => run("playtest", ...args);
+  const mopan = (...args: string[]) => run(["playtest", ...args]);
 
   /** Ends the game's player as another opening would. */
   async function close(id: string): Promise<void> {
@@ -157,6 +157,10 @@ describe.skipIf(!findChrome())("a game in Chrome", () => {
     const picture = readFileSync(/Picture: (.+)/.exec(out)![1]);
     expect(picture.subarray(0, 3).toString("hex")).toBe("ffd8ff");
     expect(readdirSync(join(folder, "mopan-playtest"))).toContain(".gitignore");
+    const pictures = join(folder, "mopan-playtest", GAME.slice(0, 8));
+    expect(readdirSync(pictures)).toEqual(["001.jpg"]);
+    await run(["playtest", GAME, "wait 100"], pictures);
+    expect(readdirSync(pictures).toSorted()).toEqual(["001.jpg", "002.jpg"]);
   }, 60_000);
 
   test("its time passes only during moves, the same on every clock", async () => {
@@ -210,7 +214,7 @@ describe.skipIf(!findChrome())("a game in Chrome", () => {
     writeFileSync(join(folder, "config", "mopan", "config.json"),
       JSON.stringify({ session: { api, site: api, token: "mopan_test", account: { email: null, username: "ada" } } }));
     expect((await mopan(GAME, "wait 100")).code).toBe(0);
-    expect((await run("wait", GAME)).out).toContain("Done.");
+    expect((await run(["wait", GAME])).out).toContain("Done.");
     const { code, out } = await mopan(GAME, "wait 100");
     expect(out).toContain(`The game isn't open: it closes once it has changed`);
     expect(code).toBe(1);
