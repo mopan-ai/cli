@@ -10,7 +10,7 @@ person's brief, pass its questions to them, and bring back the link. Don't write
 
 ## Setup
 
-- `mopan --version` shows whether it's installed. If not: `npm install -g @mopan/cli` (Node.js 20 or later).
+- `mopan --version` shows whether it's installed. If not: `npm install -g @mopan/cli` (Node.js 22.20 or later).
 - Before making or changing a game, run `mopan login`. If it prints a link, ask the person to open it
   and approve this computer. Once they say they have, run `mopan login` again.
 - If it can't reach Mopan, your sandbox may need to allow network access for `mopan`.

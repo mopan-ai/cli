@@ -24,7 +24,7 @@ mopan login
 mopan create "A cozy farm game where a dog follows you around"
 ```
 
-It needs Node.js 20 or later, and uses your Mopan account and Credits.
+It needs Node.js 22.20 or later, and uses your Mopan account and Credits.
 
 ## Use it from your agent
 
