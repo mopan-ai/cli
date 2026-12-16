@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "mopan",
+      "name": "@mopan/cli",
       "devDependencies": {
         "@types/bun": "1.3.11",
         "@types/node": "^24.12.4",

@@ -4,10 +4,8 @@
 such as Claude Code or Codex. The Mopan Agent makes each game, as on mopan.ai, with your account
 and Credits.
 
-> **Not released yet.** It isn't on npm, and mopan.ai doesn't take its sign-in so far.
-
 ```sh
-npm install -g mopan
+npm install -g @mopan/cli
 mopan login
 mopan create "A cozy farm game where a dog follows you around"
 ```
@@ -45,8 +43,12 @@ most, and exits 0 when it did what it says or 1 when it couldn't.
 ## For agents
 
 [`skills/mopan/SKILL.md`](skills/mopan/SKILL.md) teaches an agent to use Mopan well: what to put
-in a brief, which files help, how to playtest, and which questions only the person may answer. Put
-the `mopan` folder in the agent's skills folder, such as `~/.claude/skills/` for Claude Code.
+in a brief, which files help, how to playtest, and which questions only the person may answer. It
+comes with the package: copy it to the agent's skills folder. For Claude Code:
+
+```sh
+mkdir -p ~/.claude/skills && cp -R "$(npm root -g)/@mopan/cli/skills/mopan" ~/.claude/skills/
+```
 
 ## Where it keeps things
 
